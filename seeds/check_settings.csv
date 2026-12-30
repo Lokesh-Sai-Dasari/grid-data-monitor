@@ -1,0 +1,6 @@
+check_name,threshold,enabled,meaning
+negative_demand,0,true,Demand below this many MWh is impossible
+implausible_demand,15,true,Distance from the usual value for that hour (in usual-size wobbles) that counts as implausible
+frozen_demand,6,true,This many identical readings in a row looks like a stuck meter
+unbalanced,0.5,true,Demand should equal generation minus exports; flag a gap above this share of the usual demand
+missing_demand,1,true,No reading at all for a region that normally reports

@@ -1,0 +1,17 @@
+name: grid_monitor
+version: "1.0"
+profile: grid_monitor
+model-paths: [models]
+seed-paths: [seeds]
+macro-paths: [macros]
+test-paths: [tests/sql]
+clean-targets: [target]
+vars:
+  source_file: data/hourly_operations.parquet
+  start: "2018-10-01"
+  regions: ""            # comma-separated codes, empty for all
+models:
+  grid_monitor:
+    staging: {+materialized: view}
+    intermediate: {+materialized: table}
+    marts: {+materialized: table}

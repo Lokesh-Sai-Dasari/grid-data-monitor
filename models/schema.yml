@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: stg_operations
+    description: Hourly electricity readings reported to EIA by each US grid region.
+    columns:
+      - {name: region, data_tests: [not_null]}
+      - {name: hour_utc, data_tests: [not_null]}
+  - name: int_demand_context
+    description: Each reading next to what was usual for that region and hour, from past readings only.
+    columns:
+      - {name: demand, data_tests: [not_null]}
+      - {name: same_reading_streak, data_tests: [not_null]}
+  - name: fct_alerts
+    description: One row per region, hour and failed check.
+    columns:
+      - name: check_name
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('check_settings'), field: check_name}}
+      - {name: region, data_tests: [not_null]}
+  - name: fct_incidents
+    description: Neighbouring alerts grouped into one thing to look at.
+    columns:
+      - {name: incident_id, data_tests: [unique, not_null]}
+      - {name: hours, data_tests: [not_null]}
+  - name: fct_feed_health
+    description: Completeness and alert hours per region and month.
+    columns:
+      - {name: region, data_tests: [not_null]}
+  - name: fct_scored_hours
+    description: The monitor compared with EIA's own corrections.
+seeds:
+  - name: check_settings
+    description: The thresholds. Changing a row changes the monitor; no SQL edit is needed.
+    columns:
+      - {name: check_name, data_tests: [unique, not_null]}

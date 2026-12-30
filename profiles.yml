@@ -1,0 +1,8 @@
+grid_monitor:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('GRID_DB', 'data/grid.duckdb') }}"
+      threads: 4
+      settings: {memory_limit: 5GB, preserve_insertion_order: false}
